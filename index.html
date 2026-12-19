@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>تِلَاوَتِهِ | الحروف اللثوية وتجويد القرآن</title>
+    <meta name="description" content="منصة تِلَاوَتِهِ التعليمية: منصة تفاعلية لتعليم قراءة العربية والقرآن والتجويد وإتقان الحروف اللثوية وتطبيقها في آيات الذكر الحكيم." />
+    <meta property="og:title" content="تِلَاوَتِهِ | الحروف اللثوية وتجويد القرآن" />
+    <meta property="og:description" content="منصة تِلَاوَتِهِ التعليمية: منصة تفاعلية لتعليم قراءة العربية والقرآن والتجويد وإتقان الحروف اللثوية وتطبيقها في آيات الذكر الحكيم." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1A3A'/%3E%3Csvg x='8' y='17' width='48' height='30' viewBox='0 0 96 60' fill='none'%3E%3Cpath d='M 48 11 C 33 3, 17 5, 7 11 C 4.5 12.5, 4 15.2, 4 18.5 L 4 49.5 C 4 52.8, 6.5 55, 9.5 53.5 C 19.5 48.5, 33 47, 48 52 C 63 47, 76.5 48.5, 86.5 53.5 C 89.5 55, 92 52.8, 92 49.5 L 92 18.5 C 92 15.2, 91.5 12.5, 89 11 C 79 5, 63 3, 48 11 Z' stroke='%23FFFFFF' stroke-width='6.2' stroke-linecap='round' stroke-linejoin='round' fill='rgba(255,255,255,0.1)'/%3E%3Cpath d='M 48 11 L 48 52' stroke='%23FFFFFF' stroke-width='5.2' stroke-linecap='round'/%3E%3C/svg%3E%3C/svg%3E" />
+    <link rel="preload" href="/fonts/hafs.18.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Lemonada:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700;800&family=Tajawal:wght@500;700;800;900&family=Almarai:wght@700;800&family=Zain:ital,wght@0,700;0,800;0,900&family=Kufam:ital,wght@0,700;0,800;0,900&display=block" rel="stylesheet" crossorigin="anonymous">
+    <style>
+      html.fonts-pending #root {
+        opacity: 0;
+      }
+      html.fonts-ready #root {
+        opacity: 1;
+        transition: opacity 0.14s ease-out;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          localStorage.removeItem('safara_theme');
+          localStorage.setItem('safara_reading_theme', 'light');
+        } catch (e) {}
+        var root = document.documentElement;
+        root.classList.remove('dark');
+        root.classList.add('light');
+        root.setAttribute('data-theme', 'light');
+        root.style.colorScheme = 'light';
+
+        root.classList.add('fonts-pending');
+        var reveal = function () {
+          if (root.classList.contains('fonts-ready')) return;
+          root.classList.remove('fonts-pending');
+          root.classList.add('fonts-ready');
+        };
+        var fallbackTimer = window.setTimeout(reveal, 1500);
+        try {
+          if (document.fonts && typeof document.fonts.load === 'function') {
+            var sample = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+            Promise.all([
+              document.fonts.load('700 16px "Cairo"', sample).catch(function () {}),
+              document.fonts.load('800 16px "Cairo"', sample).catch(function () {}),
+              document.fonts.load('900 16px "Cairo"', sample).catch(function () {}),
+              document.fonts.load('900 32px "Zain"', sample).catch(function () {}),
+              document.fonts.load('800 32px "Kufam"', sample).catch(function () {}),
+              document.fonts.load('700 24px "IBM Plex Sans Arabic"', sample).catch(function () {}),
+              document.fonts.load('400 18px "Amiri"', sample).catch(function () {}),
+              document.fonts.load('16px "UthmanicHafs"', sample).catch(function () {}),
+              document.fonts.ready.catch(function () {})
+            ]).then(function () {
+              window.clearTimeout(fallbackTimer);
+              reveal();
+            });
+          } else {
+            window.clearTimeout(fallbackTimer);
+            reveal();
+          }
+        } catch (e) {
+          window.clearTimeout(fallbackTimer);
+          reveal();
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
